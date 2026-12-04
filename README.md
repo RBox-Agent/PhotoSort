@@ -156,3 +156,8 @@ The one-click installers download and prepare these automatically.
 ---
 
 **Release status:** Windows beta. Automated core tests passed, but installation and real AI inference still require validation on additional Windows PCs.
+
+
+## License
+
+MIT. See [LICENSE](LICENSE).
