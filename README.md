@@ -1,6 +1,10 @@
-# PhotoSort
+# PhotoSort Agent
 
-A Windows app that sorts your photos into folders using AI. It runs on your own computer. Your photos are not uploaded anywhere.
+A local AI-powered photo organizer for Windows.
+
+PhotoSort Agent analyzes hundreds or thousands of images, organizes them by subject, and moves them into automatically created folders. You can suggest your own categories or, in version 0.2, let AI discover new categories based on the contents of your image collection.
+
+The application runs locally, without requiring a paid AI subscription or sending your photos to a cloud AI service.
 
 There are two versions. Pick one.
 
@@ -14,84 +18,141 @@ There are two versions. Pick one.
 
 New to this? Start with v0.1.
 
-## Before you start
+## Before You Start
 
-- Windows 10 or 11, 64-bit, with an internet connection.
-- Several GB of free disk space. The first install downloads a lot (Python, AI libraries, AI models).
-- **Make a backup of your photos.** First test on a copy of 10 to 20 pictures in a separate folder.
-- You do not need to install Python or Ollama yourself. The installer does it.
+### Requirements
 
-## Install and run (step by step)
+- Windows 10 or 11 (64-bit)
+- Internet connection for first-time installation
+- At least 8 GB RAM recommended for v0.1; 16 GB recommended for v0.2
+- Several gigabytes of available storage for Python libraries and AI models
+- A backup of your photos, especially before using automatic sorting
 
-### 1. Download the ZIP
+Python 3.11 and the necessary libraries are installed automatically if needed.
 
-1. On this page, click the ZIP you want (`PhotoSort-v0.1.zip` or `PhotoSort-v0.2.zip`) in the file list above.
-2. Click the download button (the down-arrow icon on the right).
+Version 0.2 additionally uses Ollama and the Gemma 3 4B vision model.
 
-### 2. Extract it
+## Install & Run
 
-1. Right-click the downloaded ZIP and choose **Extract All...**
-2. Pick a simple folder such as `C:\PhotoSort-v0.1` (or `C:\PhotoSort-v0.2`).
-3. Do not extract into the folder that holds the photos you want to sort. Do not run it from inside the ZIP preview.
+### Step 1: Download
 
-### 3. Install (first time only)
+Download the ZIP for your preferred version from this repository:
 
-1. Open the extracted folder.
-2. Double-click `INSTALL-v0.1.cmd` (or `INSTALL-v0.2.cmd`).
-3. If Windows shows a blue "Windows protected your PC" box, click **More info**, then **Run anyway**.
-4. A black window opens. Leave it open. This can take a long time because of the big downloads.
-5. When it says `SETUP COMPLETE`, press any key to close it.
+- [PhotoSort-v0.1.zip](PhotoSort-v0.1.zip)
+- [PhotoSort-v0.2.zip](PhotoSort-v0.2.zip)
 
-If it fails, see Troubleshooting below. Running the installer again is safe.
+Click the file name, then click the download button on the file page.
 
-### 4. Run
+### Step 2: Extract
 
-1. Double-click `RUN-v0.1.cmd` (or `RUN-v0.2.cmd`).
-2. Your browser should open the app. If it doesn't, type this in the address bar:
-   - v0.1: http://127.0.0.1:8501
-   - v0.2: http://127.0.0.1:8502
-3. Next time, you only need this step. No reinstall.
+Extract the ZIP into a dedicated folder, such as `C:\Apps\PhotoSort`.
 
-Shortcut: `START-v0.1.cmd` / `START-v0.2.cmd` installs anything missing and then runs the app in one double-click. `RUN` is faster for everyday use.
+### Step 3: Install
 
-### 5. Sort photos
+Double-click `INSTALL-v0.1.cmd` or `INSTALL-v0.2.cmd`.
 
-1. Paste the full path of the folder with your (copied) photos, for example `C:\Users\YourName\Pictures\ToSort`.
-2. v0.2 only: type any categories you want, like `Cars, Planets, Dogs`, and leave "Let the AI invent new category names" ticked if you want new ones.
-3. Click **Analyze** (v0.1: "Analyze all images", v0.2: "Analyze entire photo collection"). The app looks at every photo before it plans any folders.
-4. Look over the plan and fix any wrong categories.
-5. Click **Move images**. Photos go into an `_Organized` folder inside your photo folder, one subfolder per category. Photos the AI is unsure about go to `Needs_Review`.
-6. Changed your mind? Use **Undo** in the app.
+The installer will check existing software, install missing requirements, download the necessary models, and perform dependency integrity checks.
 
-Keep each version in its own folder, and don't run both at once on the same photos.
+### Step 4: Launch
+
+Double-click `RUN-v0.1.cmd` or `RUN-v0.2.cmd`.
+
+The application opens in your browser:
+
+- v0.1: `http://127.0.0.1:8501`
+- v0.2: `http://127.0.0.1:8502`
+
+Alternatively, use `START-v0.1.cmd` or `START-v0.2.cmd` to install missing components and launch the agent in one operation.
+
+### Step 5: First Run
+
+Enter the path to your image folder. Suggest categories such as Women, Cars, Planets, Anime, or Nature.
+
+Choose your analysis settings and start the scan. By default, you can preview the complete organization plan before moving pictures. Optional automatic sorting moves the files after the scan.
+
+## How It Works
+
+1. **Inventory:** PhotoSort searches the selected folder and subfolders for supported images.
+2. **Analysis:** OpenCLIP recognizes visual subjects and compares them with candidate categories.
+3. **Discovery (v0.2):** Ollama examines pictures to suggest additional category names based on recurring subjects.
+4. **Planning:** The application determines each image's primary category and saves a complete organization plan.
+5. **Sorting:** PhotoSort creates the necessary folders and moves pictures into them.
+6. **Review:** Uncertain classifications go to `Needs_Review`.
+7. **Undo:** A journal records file moves so eligible changes can be reversed.
+
+## What It Does
+
+PhotoSort supports JPG, JPEG, PNG, WebP, BMP, GIF, TIFF, TIF, HEIC, HEIF, and AVIF images (HEIC/HEIF/AVIF depend on the decoding libraries the installer sets up).
+
+It provides automatic image classification, customizable categories, full-collection analysis, filename collision handling, reversible moves, and local AI processing.
+
+Version 0.2 adds automatic category discovery, a persistent analysis cache, and a visual Needs Review gallery with bulk corrections.
+
+It does not currently organize videos or RAW camera files, or identify specific individuals.
 
 ## Troubleshooting
 
-**"Network timeout" or PyPI error during install.** These ZIPs already retry automatically (up to 6 times, with longer waits). Just double-click the `INSTALL` file again. Files that downloaded fine are reused.
+**Python is not recognized**
+The installer can find Python 3.11 directly, even when the `python` and `py` commands are unavailable. Run `DIAGNOSE-PYTHON.cmd` to inspect installed Python locations.
 
-**Install fails with a SHA-256 message.** Safety check on the downloads. Delete the file it names inside `.install-state\installers`, run `INSTALL` again, and tell me if it keeps happening.
+**Package download timed out**
+Run the installer again. It retries failed downloads and can reuse previously downloaded packages and metadata.
 
-**The app won't start.** Run the `INSTALL` file again, then `RUN`.
+**SHA-256 verification failed**
+Do not disable integrity checks. Remove the affected downloaded package and rerun installation.
 
-**Python problems (`python` or `py` not found).** The installer finds Python by file path, so this is usually fine. See `PYTHON_PATH_RECOVERY.md` and `PYTHON_INSTALL_FIX.md` inside the ZIP.
+**Ollama is unavailable (v0.2)**
+Check that its local server is running at `127.0.0.1:11434`. The v0.2 installer sets up Ollama and tries to start it automatically.
 
-**PowerShell errors.** See `POWERSHELL_5_1_HOTFIX.md` inside the ZIP. Or run `DIAGNOSE-PYTHON.cmd` and read what it prints.
+**Pictures went into Needs Review**
+The agent could not confidently distinguish the subject, or the top categories were too similar. Adjust the classification thresholds or use the v0.2 review gallery.
 
-**It's slow.** With no NVIDIA graphics card it runs on the CPU. Thousands of photos can take a long time, and v0.2 is slower than v0.1.
+**Need to undo a sorting operation**
+Open the Undo section, choose a move journal, and restore eligible pictures. PhotoSort will not overwrite a file already occupying the original location.
 
-**Browser page doesn't load.** Check the black window is still open. Closing it stops the app.
+## Good to Know
 
-## Good to know
+- Images are analyzed locally.
+- The first installation requires downloading AI models and dependencies.
+- Classification is imperfect; always test with a copy of your photos.
+- Each image is assigned one primary category.
+- Automatic sorting is optional.
+- Installation scripts do not require permanently changing PowerShell execution policies.
+- Downloaded installers and application files are checked against SHA-256 hashes.
+- Model weights are not yet covered by a completely independent checksum audit.
+- Move history is not a substitute for a full backup.
 
-- The installers check downloaded Python files against published SHA-256 hashes. Nothing is skipped.
-- Everything stays on `127.0.0.1` (your own computer). Do not expose the app to the internet.
-- Moves never overwrite photos. Duplicate names become `photo (2).jpg`.
-- Undo compares file size and modified time. Keep a real backup anyway.
-- The one-click installer has not been tested end to end by the person who wrote this README. Test on copies first.
+## What's Inside
 
-## What's inside each ZIP
+Each ZIP contains:
 
-- `INSTALL-vX.cmd`, `RUN-vX.cmd`, `START-vX.cmd`: the three buttons you double-click.
-- `app.py`, `engine.py`, `classifier.py`: the app (v0.2 also has `discovery.py`).
-- `README.md` and several `*.md` notes: the original docs and fixes from the author.
-- `files.sha256.json`: checksums the installer uses to verify the code.
+**Windows installation scripts**
+
+- `INSTALL-v0.x.cmd` and `Install-v0.x.ps1`: install dependencies and prepare the application.
+- `RUN-v0.x.cmd`: launches an existing installation.
+- `START-v0.x.cmd`: installs missing components and launches PhotoSort.
+- `DIAGNOSE-PYTHON.cmd` and `Diagnose-Python.ps1`: diagnose Python installation problems.
+
+**Application and support files**
+
+- `app.py`: Streamlit user interface.
+- `engine.py`: file inventory, planning, move handling, and undo.
+- `classifier.py`: OpenCLIP recognition and optional Ollama vision integration.
+- `discovery.py` (v0.2 only): automatic category discovery.
+- `install_support.py`, `python_probe.py`, `preflight_openclip.py`: installer helpers and model preparation.
+- `requirements.txt`: Python dependencies.
+- `files.sha256.json`: application-file checksums.
+- `tests/`: automated tests.
+- Extra Windows setup and fix notes (`ONE_CLICK_WINDOWS.md`, `SETUP_WINDOWS.md`, and others).
+
+## Python Requirements
+
+The core dependencies are Streamlit, OpenCLIP, PyTorch, torchvision, and Pillow.
+
+Version 0.2 additionally requires Ollama with `gemma3:4b`.
+
+The one-click installers download and prepare these automatically.
+
+---
+
+**Release status:** Windows beta. Automated core tests passed, but installation and real AI inference still require validation on additional Windows PCs.
