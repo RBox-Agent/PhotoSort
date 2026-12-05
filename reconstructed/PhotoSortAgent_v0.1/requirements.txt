@@ -1,0 +1,7 @@
+# First installation resolves compatible binary wheels then pins and hashes ALL of them.
+# For reproducibility, keep the generated wheelhash-lock.txt with a published release.
+streamlit>=1.40,<2
+open_clip_torch>=2.32,<4
+pillow>=10.4,<13
+torch>=2.5,<3
+torchvision>=0.20,<1
