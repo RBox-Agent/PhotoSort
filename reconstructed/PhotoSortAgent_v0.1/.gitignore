@@ -1,0 +1,11 @@
+# Never commit photos, runtime dependencies, logs, scan results, or model weights
+.venv/
+.install-state/
+.runtime/
+_Organized/
+.photosort_meta/
+__pycache__/
+*.pyc
+*.log
+.env
+.DS_Store
