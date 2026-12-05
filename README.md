@@ -161,3 +161,7 @@ The one-click installers download and prepare these automatically.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Reconstructed versions
+
+The `reconstructed/` folder holds improved rebuilds of both versions (`PhotoSortAgent_v0.1` and `PhotoSortAgent_v0.2`) as plain source folders. The zips in the repo root remain the main versions.
