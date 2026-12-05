@@ -1,0 +1,18 @@
+{
+  ".gitignore": "052ed0dda046a8d25e0f07e5c6d157d85761888534d59ae8d44d972df0bde6d3",
+  "DIAGNOSE-PYTHON.cmd": "00f0e86941c37c9655eaf0cc093460139c8964ff8009f8eaf904c7cc6d859a7c",
+  "DIAGNOSE-PYTHON.ps1": "88f06ffb8f9b97b932bf50676a08205941a3f5aeba6039ba68f04110e848c029",
+  "INSTALL-v0.2.cmd": "28ec3e5f668a9643afccaeb2bba3963523a0c785e3bced1f743eac414bbb35d3",
+  "Install.ps1": "033909fb6e335c616af45e63a17d82820fadc5acceab7d854cda04f70d126ed4",
+  "README.md": "7b491102aa06ec210c4bd6b55027fe52ac1ab0c68ebba0505d84e9aa25285c76",
+  "RUN-v0.2.cmd": "78ff82d07bdfb8be79316ec1e7b823cce6dc28549d620ce1141e4b9506a15cc5",
+  "START-v0.2.cmd": "809e71b146f44132112fad6735802fb56f0b44847a36aa02c71179b1a6c133c2",
+  "app.py": "88ff898a6bca437db722af47c76765e53a70a6ba1163463c6e3ff4bcd9398b48",
+  "classifiers.py": "d1b1eae708567754dcba349b39abb87bf39d33c5d2a0ea28c57931d0a3bb89ce",
+  "photosort_core.py": "fbb9430b0c30858a00bcf05d762cbe31e0c14a4f24e3107f6dc2897ba17782e4",
+  "preflight_openclip.py": "b45169bb8aa3740b0690d2f45766dab165cb81c13d10171c3e22561a43c6f695",
+  "python_probe.py": "7e8ccbbd1958e1713971ab0c3d99231f3c3959b998e97ef4af8a1ca03cd52ebd",
+  "requirements.txt": "68fb5a93cfa322edc7ba7072421df6431d07d3915ce44369fb9394353dcfe92b",
+  "tests/test_core.py": "4c16e0f7b4a7a678ed382ac23d2b69ffc82933adb58ccab8c0f0ac3b02dc95c5",
+  "verify_wheels.py": "0a84f4060ccec150b66097119986d7e6655256c94fcd6dbaebc46c0053128f77"
+}
